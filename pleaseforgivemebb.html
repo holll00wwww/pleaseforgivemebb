@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Forgive Me?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffc1cc,#ffdde1);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    width:90%;
+    max-width:650px;
+    color:#333;
+    z-index:2;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+}
+
+h1{
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+button{
+    padding:12px 28px;
+    margin:10px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    position:absolute;
+    background:white;
+    color:#ff4d6d;
+}
+
+#letter{
+    display:none;
+    text-align:left;
+    line-height:1.8;
+    font-size:18px;
+    animation:fade 1.5s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+.wm{
+    position:fixed;
+    bottom:10px;
+    right:15px;
+    color:white;
+    font-size:12px;
+    opacity:.8;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <div id="main">
+        <h1>Will You Forgive Me? </h1>
+<img src="https://c.tenor.com/-iiMZcIHkE8AAAAC/tenor.img" id="photo">
+
+
+    <button id="yes" onclick="showLetter()">Yes</button>
+    <button id="no">No</button>
+</div>
+
+<div id="letter">
+    <h2 style="text-align:center;margin-bottom:15px;">
+        Thank You ❤️
+    </h2>
+
+    <p>
+        I know that words alone may never be enough to fix
+        everything, but I still want to say this from the
+        deepest part of my heart.
+    </p>
+
+    <br>
+
+    <p>
+I'm truly sorry for the mistakes I've made and for every moment that caused you sadness. None of it was ever my intention, and if I could turn back time, there are many things I would do differently. gua sadar gua udaa bikin lu kecewa, dan untuk itu guaa benerr" minta maaf.
+
+    <br>
+
+    <p>
+        Thank you for giving me a chance, thank you for reading this, and thank you for being part of my life. I can't promise to be perfect, but I can promise that I'll keep trying to be better. guaa ga berharap semuanya langsung kembali seperti semula dalam waktu singkat, but I hope someday I can earn your trust again.
+    </p>
+
+    <br>
+
+    <p>
+        Thank you for giving me a chance, thank you for
+        reading this, and thank you for being part of my
+        life. I can't promise to be perfect, but I can
+        promise that I'll keep trying to be better.
+    </p>
+
+    <br>
+
+    <p style="text-align:center;">
+        ❤️ With all my sincerity ❤️
+    </p>
+</div>
+
+
+</div>
+
+<div class="wm">
+    Made By Holl0w 
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+let count = 0;
+
+function moveNo(){
+    count++;
+
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if(count >= 10){
+        noBtn.style.display = "none";
+    }
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+function showLetter(){
+    document.getElementById("main").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
